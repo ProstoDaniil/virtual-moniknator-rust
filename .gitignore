@@ -7,3 +7,9 @@ native-metrics.json
 /public-gallery/
 ui-smoke-*.png
 !docs/ui-smoke-*.png
+
+/target-public/
+window.json
+shared-sensors-v1.json
+shared-provider-status-v1.json
+*.pdb
