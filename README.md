@@ -1,4 +1,4 @@
-# Virtual Moniknator 1.3.5
+# Virtual Moniknator 1.3.6
 
 A native Rust desktop monitoring widget for Windows x64, with an independent visual editor, animated scenes, customized window silhouettes and reusable widget cards. Separate from [Moniknator Rust for physical USB LCDs](https://github.com/ProstoDaniil/moniknator-rust). This application never connects to COM/USB; optional CPU hardware sensors use an explicitly approved, single-owner provider.
 
@@ -36,7 +36,7 @@ All dashboard values in the gallery are fictional demo samples, not personal tel
 - Optional Windows GSMTC media card: locally available title and artist, play/pause, previous/next and source switch when supported. Commands execute only on user clicks; no music download, autoplay or artwork retrieval.
 - Weather via [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), configurable city, optional.
 
-## Hardware sensors and typography (1.3.5)
+## Hardware sensors and typography (1.3.6)
 
 - CPU temperature, package power, sensor clock and fan (when available) work independently with the bundled optional provider. Install [Microsoft .NET 10 Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0); in the **Widget** tab click **Enable CPU hardware sensors (UAC)** and approve elevation using the same Windows account. Click Stop own CPU hardware provider to stop it. The base app starts without admin or .NET. No automatic elevation, new service, or additional admin startup task.
 - When using both apps, enable LHM and local sensor sharing in [Moniknator Rust 2.0.2](https://github.com/ProstoDaniil/moniknator-rust/releases/tag/v2.0.2). A local mutex coordinates a single hardware reader, standalone yields to the physical monitor. Only fresh validated local appdata readings are shared; stale/missing readings disappear. There is no network transfer for hardware sensors.
@@ -52,8 +52,13 @@ No game integrations are included. No USB/COM writes.
 
 ## Build and verification
 
-Windows x64, Rust MSVC: cargo build --release --locked; cargo test --release --locked. 61 Rust tests, native GUI smoke, card silhouettes, live scene and effect/pause checks. Public build uses remapped local source paths, and its screenshot generator uses only synthetic demo metrics. Original art is procedural; no third-party game/anime imagery.
+Windows x64, Rust MSVC: cargo build --release --locked; cargo test --release --locked. 63 Rust tests, native GUI smoke, card silhouettes, live scene and effect/pause checks. Public build uses remapped local source paths, and its screenshot generator uses only synthetic demo metrics. Original art is procedural; no third-party game/anime imagery.
 
 ## License and credits
 
 GPL-3.0-only. See LICENSE, THIRD_PARTY_NOTICES.md and licenses/ for complete dependency terms and source references. Derived from the original [Moniknator project](https://github.com/ProstoDaniil/moniknator) authored by ProstoDaniil; the distinct purple V monitor icon is original artwork.
+
+### Individual fonts (1.3.6)
+Click the Aa badge on any card in Pages and widgets. Choose its own font and weight, then adjust the three size controls or leave automatic fit. Reset to global and auto removes local font and size overrides. Click clock/date/weather header itself, then Font; each header keeps independent font/weight. All cards/headers inherit global typography by default. Windows system fonts are not redistributed.
+
+![Individual card font chooser (demo)](docs/ui-smoke-card-local-font.png)
