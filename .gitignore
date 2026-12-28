@@ -1,0 +1,9 @@
+/target/
+*.log
+settings.json
+desktop-settings.json
+native-metrics.json
+*hardware-test*
+/public-gallery/
+ui-smoke-*.png
+!docs/ui-smoke-*.png
