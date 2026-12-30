@@ -1,4 +1,4 @@
-# Virtual Moniknator 1.3.6
+# Virtual Moniknator 1.3.7
 
 A native Rust desktop monitoring widget for Windows x64, with an independent visual editor, animated scenes, customized window silhouettes and reusable widget cards. Separate from [Moniknator Rust for physical USB LCDs](https://github.com/ProstoDaniil/moniknator-rust). This application never connects to COM/USB; optional CPU hardware sensors use an explicitly approved, single-owner provider.
 
@@ -44,6 +44,13 @@ All dashboard values in the gallery are fictional demo samples, not personal tel
 
 ![Typography and header controls (demo)](docs/ui-smoke-typography.png)
 
+## Full GPU dashboard (1.3.7)
+
+- The four default large values now show GPU load, temperature, power and **VRAM GiB (used/total)**. GPU clock stays in the smaller auxiliary row when space permits. Explicit per-card field selections and existing layouts, themes, fonts and settings remain unchanged.
+- VRAM is the NVIDIA NVML device framebuffer measurement (dedicated GPU memory, not system RAM), divided by 2³⁰. Missing/invalid readings show `N/A`; unsupported adapters are not given fabricated usage. The optional CPU hardware provider and shared sensor protocol are unchanged.
+
+![Full GPU dashboard (synthetic demo)](docs/gpu-vram-wide-demo.png)
+
 ## Start
 
 Download the portable Windows x64 ZIP, extract into a persistent directory, and run START.cmd. The desktop widget uses independent settings under %APPDATA%/VirtualMoniknatorRust. Open the designer to modify your layout and themes. Optional startup uses only a dedicated current-user HKCU Run value; no new admin task or physical app changes.
@@ -52,7 +59,7 @@ No game integrations are included. No USB/COM writes.
 
 ## Build and verification
 
-Windows x64, Rust MSVC: cargo build --release --locked; cargo test --release --locked. 63 Rust tests, native GUI smoke, card silhouettes, live scene and effect/pause checks. Public build uses remapped local source paths, and its screenshot generator uses only synthetic demo metrics. Original art is procedural; no third-party game/anime imagery.
+Windows x64, Rust MSVC: cargo build --release --locked; cargo test --release --locked. The 1.3.6 release passed 63 Rust tests and native GUI smoke, card silhouettes, live scene and effect/pause checks. Public build uses remapped local source paths, and its screenshot generator uses only synthetic demo metrics. Original art is procedural; no third-party game/anime imagery.
 
 ## License and credits
 
@@ -62,3 +69,5 @@ GPL-3.0-only. See LICENSE, THIRD_PARTY_NOTICES.md and licenses/ for complete dep
 Click the Aa badge on any card in Pages and widgets. Choose its own font and weight, then adjust the three size controls or leave automatic fit. Reset to global and auto removes local font and size overrides. Click clock/date/weather header itself, then Font; each header keeps independent font/weight. All cards/headers inherit global typography by default. Windows system fonts are not redistributed.
 
 ![Individual card font chooser (demo)](docs/ui-smoke-card-local-font.png)
+
+**1.3.7 verification:** 67/67 Rust tests, rustfmt check, Clippy (no errors, existing style warnings), release EXE offscreen demo and N/A preview, valid read-only NVML probe, config migration without writes. See `VERIFICATION.txt`.
